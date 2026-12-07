@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Class 8 Industry News</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a weekly trade bulletin for people who run trucks and sell parts: plain, exact, every fact sourced.
+   IDEA: the freight market board on a dispatcher's wall, plus the trade-paper news pages behind it.
+   PICTURE: the market board itself: big rate figures, load-to-truck bars, a diesel line for six weeks.
+   COLOUR and TYPE: white and steel with signal red; night is asphalt. Barlow Condensed like highway signage, Barlow body.
+   LAYOUT: sticky section links, market board first, then news sections in ruled lists, each item dated and linked. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#131517);--ink:light-dark(#15171a,#eceef0);--mute:light-dark(#5a6068,#a3a9b1);--panel:light-dark(#eef0f2,#1d2023);--rule:light-dark(#d5d9de,#2e3337);--red:light-dark(#c01f2c,#ff5a63);--up:light-dark(#b0152a,#ff7a82);--down:light-dark(#1d5fa8,#7db4f0);--bar:light-dark(#15171a,#e6e8ea)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;text-wrap:balance;margin:0}
+a{color:inherit}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header.band{background:var(--ink);color:var(--bg);padding-bottom:28px}
+header h1{font-size:clamp(34px,5vw,52px);font-weight:700}
+header p{margin:10px 0 0;max-width:68ch;opacity:.85}
+.stamp{display:inline-block;margin-bottom:14px;background:var(--red);color:#fff;font:600 14px Barlow,sans-serif;padding:4px 10px;border-radius:3px}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--rule)}
+nav .scroll{display:flex;gap:4px;max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
+nav a{flex:none;display:flex;align-items:center;min-height:48px;padding:0 12px;text-decoration:none;font:600 16px Barlow,sans-serif;border-bottom:3px solid transparent}
+nav a:hover,nav a:focus-visible{border-bottom-color:var(--red);outline:none}
+.scroll{overflow-x:auto}html{scroll-padding-top:64px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+h2{font-size:clamp(30px,3.6vw,40px);margin-bottom:6px}
+.lede{color:var(--mute);margin:0 0 22px;max-width:70ch}
+.board{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px}
+.tile{background:var(--panel);border-radius:6px;padding:18px}
+.tile h3{font-size:22px;margin-bottom:10px}
+.rates{grid-column:span 5}.ltt{grid-column:span 7}.fuel{grid-column:span 7}.side{grid-column:span 5;display:grid;gap:14px}
+@media(max-width:900px){.rates,.ltt,.fuel,.side{grid-column:span 12}}
+.rate{display:grid;grid-template-columns:6.5em 1fr auto;align-items:baseline;gap:8px;padding:10px 0;border-top:1px solid var(--rule)}
+.rate:first-of-type{border-top:0}
+.big{font:700 clamp(30px,4vw,42px)/1 "Barlow Condensed",sans-serif;white-space:nowrap}
+.chg{font-weight:600;white-space:nowrap}.chg.u{color:var(--up)}.chg.d{color:var(--down)}
+.note{font-size:13px;color:var(--mute);margin:10px 0 0}
+.note a{color:var(--mute)}
+.bars{display:grid;gap:12px}
+.bar .lab{display:flex;justify-content:space-between;gap:8px;font-weight:600}
+.track{position:relative;height:16px;background:var(--rule);border-radius:3px;margin-top:4px}
+.fill{position:absolute;inset:0 auto 0 0;background:var(--bar);border-radius:3px}
+.prev{position:absolute;top:-3px;bottom:-3px;width:3px;background:var(--red)}
+.fig{position:relative;min-height:220px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.kpi{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px}
+.read{grid-column:span 12;background:var(--ink);color:var(--bg);border-radius:6px;padding:20px 22px}
+.read h3{font-size:24px;margin-bottom:8px}
+.read ul{margin:0;padding-left:20px;display:grid;gap:6px;max-width:90ch}
+.read .note{color:inherit;opacity:.75}
+.news{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+.news li{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:6px 20px;padding:16px 0;border-bottom:1px solid var(--rule)}
+.news time{font-weight:600;color:var(--mute);white-space:nowrap}
+.news h3{font-size:22px;margin-bottom:4px}
+.news p{margin:0 0 4px;max-width:75ch}
+.src{font-size:14px;color:var(--mute)}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:1px 7px;border-radius:3px;background:var(--panel);margin-left:6px;vertical-align:2px}
+.tag.old{background:var(--red);color:#fff}
+@media(max-width:600px){.news li{grid-template-columns:1fr}.rate{grid-template-columns:5.5em 1fr auto}}
+.alt{background:var(--panel)}
+.alt .news{border-top-color:var(--ink)}
+footer.band{border-top:1px solid var(--rule);font-size:14px;color:var(--mute)}
+footer h2{font-size:24px;color:var(--ink)}
+footer ul{padding-left:18px;max-width:90ch}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+  <span class="stamp">Week of Dec 5, 2026 · refreshed weekly</span>
+  <h1>Freight is tight, diesel is falling, and fleets are ordering trucks again</h1>
+  <p>Class 8 heavy duty industry news for fleets, dealers and parts buyers. Every number and story below links to the original report, with its date. Jump to the section you need.</p>
+</div></header>
+
+<nav aria-label="Sections"><div class="scroll">
+  <a href="#freight">Freight market</a><a href="#fleets">Fleet news</a><a href="#parts">Heavy parts industry</a><a href="#products">New products</a><a href="#rules">Rules and regulations</a><a href="#sources">Sources</a>
+</div></nav>
+
+<section class="band" id="freight"><div class="wrap">
+  <h2>Freight market</h2>
+  <p class="lede">The numbers a carrier or shipper checks before pricing a load or signing a contract: spot rates, how many loads are chasing each truck, fuel, freight volume and truck orders.</p>
+  <div class="board">
+    <div class="tile rates">
+      <h3>Spot rates, per mile</h3>
+      <div id="rates"></div>
+      <p class="note">National averages, linehaul only (no fuel surcharge), week beginning Nov 21, 2026, Thanksgiving week. DAT One data via <a href="https://www.truckingdive.com/news/truck-freight-rates-changes-tracker/715709/">Trucking Dive, Dec 3, 2026</a>. Dry van contract averaged $2.45 against $2.22 spot in October, per <a href="https://www.dat.com/blog/dry-van-report-tight-capacity-keeps-spot-rates-climbing">DAT, Nov 9, 2026</a>.</p>
+    </div>
+    <div class="tile ltt">
+      <h3>Load-to-truck ratio: loads posted per truck posted</h3>
+      <div class="bars" id="ltt"></div>
+      <p class="note">Black bar is the Thanksgiving week (from Nov 21). Red tick is the week before. Higher means fewer trucks for each load, which favors carriers. DAT data via <a href="https://www.truckingdive.com/news/latest-load-to-truck-ratio-dry-van-reefer-flatbed/734858/">Trucking Dive, Dec 3, 2026</a>. A year ago the dry van ratio was 5.7 (<a href="https://www.dat.com/blog/dry-van-report-tight-capacity-keeps-spot-rates-climbing">DAT</a>).</p>
+    </div>
+    <div class="tile fuel">
+      <h3>Diesel, U.S. average per gallon</h3>
+      <div class="kpi"><span class="big">$5.474</span><span class="chg d">down 22.1¢ this week</span><span class="chg u">up $1.72 from a year ago</span></div>
+      <div class="fig"><svg id="dsl" role="img" aria-label="Diesel price fell from $6.352 on Oct 26 to $5.474 on Nov 30, 2026"></svg></div>
+      <p class="note">EIA weekly on-highway retail diesel, Monday surveys Oct 26 to Nov 30, 2026. Five straight weekly declines. California $7.184, Gulf Coast $5.104. Sources: <a href="https://www.eia.gov/petroleum/gasdiesel/">EIA</a>, <a href="https://www.oilpriceapi.com/diesel-prices">EIA figures compiled by OilPriceAPI</a>, <a href="https://buttondown.com/mondaydiesel/archive/doe-diesel-down-4-straight-weeks-to-5695-off-103/">Monday Diesel, Nov 24, 2026</a>, <a href="https://www.thetrucker.com/trucking-news/business/dat-reefer-spot-rates-climbs-as-holiday-freight-starts-moving">The Trucker, Nov 9, 2026</a>.</p>
+    </div>
+    <div class="side">
+      <div class="tile">
+        <h3>Class 8 truck orders, November</h3>
+        <div class="kpi"><span class="big">57,100</span><span class="chg u">ACT: all-time monthly record, up 192% from last year</span></div>
+        <div class="kpi" style="margin-top:6px"><span class="big">50,100</span><span class="chg u">FTR: highest since Sept 2022, up 147%</span></div>
+        <p class="note">Preliminary North American net orders. <a href="https://www.ttnews.com/articles/class-8-truck-orders-nov-2026">Transport Topics, Dec 4, 2026</a>.</p>
+      </div>
+      <div class="tile">
+        <h3>Truck tonnage, October</h3>
+        <div class="kpi"><span class="big">114.0</span><span class="chg d">down 1.8% from September</span><span class="chg u">up 1.8% from a year ago</span></div>
+        <p class="note">ATA For-Hire Truck Tonnage Index (2015 = 100). Up 1.1% year to date. <a href="https://www.ttnews.com/articles/ata-tonnage-october-2026">Transport Topics, Nov 24, 2026</a>.</p>
+      </div>
+    </div>
+    <div class="read">
+      <h3>What this means if you run trucks</h3>
+      <ul>
+        <li>Capacity is tight. DAT reports truck posts 24% to 34% below a year ago while load posts are 22% to 47% higher, so carriers have pricing power going into 2027 bids.</li>
+        <li>Spot rates are close to contract. Spot passed contract in June for the first time since early 2022, and the October dry van gap was only 23 cents. Werner's CFO describes a "starting line of double-digit rate increases" for 2027 one-way contracts.</li>
+        <li>Fuel is easing fast but is still about $1.72 a gallon above last year. Fuel was 27% of the all-in van rate in early November, so check that fuel surcharge tables are keeping up with the drop.</li>
+        <li>With record truck orders, OEM build slots and lead times may tighten. Fleets planning 2027 replacements may want to place orders early, and older trucks staying in service longer means steady parts and service demand.</li>
+      </ul>
+      <p class="note">This box is our reading of the reports above, not a forecast from any one source.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band alt" id="fleets"><div class="wrap">
+  <h2>Fleet news</h2>
+  <p class="lede">What large carriers are doing: pricing, growth, acquisitions, layoffs and closures.</p>
+  <ul class="news" id="fleetList"></ul>
+</div></section>
+
+<section class="band" id="parts"><div class="wrap">
+  <h2>Heavy parts industry</h2>
+  <p class="lede">Deals and moves among heavy duty parts distributors, suppliers and service networks. We found no major distributor acquisitions announced in the last 30 days, so recent deals are shown with their dates.</p>
+  <ul class="news" id="partsList"></ul>
+</div></section>
+
+<section class="band alt" id="products"><div class="wrap">
+  <h2>New products</h2>
+  <p class="lede">New heavy duty parts and products that could change how fleets and shops buy and repair.</p>
+  <ul class="news" id="prodList"></ul>
+</div></section>
+
+<section class="band" id="rules"><div class="wrap">
+  <h2>Rules and regulations</h2>
+  <p class="lede">Rule changes that affect what trucks cost, how they are built and how they are maintained.</p>
+  <ul class="news" id="ruleList"></ul>
+</div></section>
+
+<footer class="band" id="sources"><div class="wrap">
+  <h2>How this page is put together</h2>
+  <ul>
+    <li>Every item comes from a named trade publication, government agency or company announcement, and links to it with its publication date. Numbers are copied as reported and not estimated.</li>
+    <li>Freight numbers refresh each week: DAT rates and load-to-truck ratios (weekly), EIA diesel (every Monday), ATA tonnage (monthly), and ACT and FTR truck orders (first week of each month).</li>
+    <li>Where we add our own reading of the numbers, it is labeled as such.</li>
+    <li>Published by Precision HD Sales and Marketing. Updated weekly.</li>
+  </ul>
+</div></footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rates=[["Dry van",2.40,14],["Reefer",2.91,10],["Flatbed",2.62,3]];
+document.getElementById('rates').innerHTML=rates.map(([m,v,c])=>`<div class="rate"><b>${m}</b><span class="big">$${v.toFixed(2)}</span><span class="chg ${c>=0?'u':'d'}">${c>=0?'up':'down'} ${Math.abs(c)}¢</span></div>`).join('');
+const ltt=[["Dry van",10.3,11.4],["Reefer",13.3,19.9],["Flatbed",33.6,37.6]];
+const mx=40;
+document.getElementById('ltt').innerHTML=ltt.map(([m,v,p])=>`<div class="bar"><div class="lab"><span>${m}</span><span>${v.toFixed(1)} <span class="chg d">down from ${p.toFixed(1)}</span></span></div><div class="track"><div class="fill" style="width:${v/mx*100}%"></div><div class="prev" style="left:calc(${p/mx*100}% - 1px)"></div></div></div>`).join('');
+
+const dsl=[["Oct 26",6.352],["Nov 2",6.292],["Nov 9",6.127],["Nov 16",5.937],["Nov 23",5.695],["Nov 30",5.474]];
+const s=document.getElementById('dsl');
+const draw=()=>{const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;const small=W<520;const l=small?8:44,r=small?8:16,t=26,b=28;const lo=5.3,hi=6.5;
+ const x=i=>l+i*(W-l-r)/(dsl.length-1),y=v=>t+(hi-v)/(hi-lo)*(H-t-b);
+ let g='';if(!small)[5.5,6.0,6.5].forEach(v=>{g+=`<line x1="${l}" x2="${W-r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--rule)"/><text x="${l-6}" y="${y(v)+4}" text-anchor="end" font-size="13" fill="var(--mute)">$${v.toFixed(2)}</text>`});
+ const pts=dsl.map((d,i)=>`${x(i)},${y(d[1])}`).join(' ');
+ g+=`<polyline points="${pts}" fill="none" stroke="var(--red)" stroke-width="3" stroke-linejoin="round"/>`;
+ dsl.forEach((d,i)=>{const last=i===dsl.length-1,first=i===0;g+=`<circle cx="${x(i)}" cy="${y(d[1])}" r="${last?5:3.5}" fill="var(--red)"/>`;
+  if(!small||first||last)g+=`<text x="${x(i)}" y="${H-8}" text-anchor="${first?'start':last?'end':'middle'}" font-size="13" fill="var(--mute)">${d[0]}</text>`;
+  if(first||last)g+=`<text x="${x(i)}" y="${y(d[1])-10}" text-anchor="${first?'start':'end'}" font-size="14" font-weight="600" fill="var(--ink)">$${d[1].toFixed(3)}</text>`});
+ s.innerHTML=g};
+const dslObs=new ResizeObserver(draw);dslObs.observe(s);
+
+const fleets=[
+ ["Nov 19, 2026","Werner sees double-digit contract rate increases for 2027","Werner's CFO called 2027 pricing \"really strong,\" with a \"starting line of double-digit rate increases,\" mainly in one-way truckload. Revenue per truck per week rose more than 30% year over year in the third quarter.","FleetOwner","https://www.fleetowner.com/news/news/55420150/jb-hunt-werner-and-schneider-outline-pricing-and-growth-strategies"],
+ ["Nov 19, 2026","Schneider lines up $300 million more for acquisitions","Schneider's dedicated business has grown past 8,000 trucks and about $1.7 billion in yearly revenue through deals such as Cowan Systems. Dedicated acquisitions remain the priority. J.B. Hunt said in the same report that intermodal runs about 30% to 35% cheaper than truckload.","FleetOwner","https://www.fleetowner.com/news/news/55420150/jb-hunt-werner-and-schneider-outline-pricing-and-growth-strategies"],
+ ["Dec 1, 2026","Texas freight distress: six bankruptcies and 369 layoffs filed","Filings include Tum Logistics Carrier Division of Laredo (Chapter 7, about $9.3 million in liabilities). Penske Logistics filed notice to cut 199 jobs in El Paso and Laredo effective March 1, 2027, and CPC Special Logistics will cut 170 jobs in Waxahachie on Jan 30, 2027.","FreightWaves","https://www.freightwaves.com/news/freight-distress-hits-texas-as-bankruptcies-layoffs-mount"],
+ ["Nov 4, 2026","Big carriers spend more to find and keep drivers","J.B. Hunt spent an extra $25 million in the third quarter on driver hiring and retention. Werner plans above-normal recruiting spend into early 2027, and Knight-Swift raised recruiting and training spend to stabilize its truck count.","FleetOwner","https://www.fleetowner.com/operations/drivers/news/55416239/werner-knight-swift-and-jb-hunt-boost-driver-pay-recruiting"],
+ ["Dec 4, 2026","Fleets place record Class 8 truck orders","ACT Research counted 57,100 November orders, a monthly record. FTR credits better freight rates, tight capacity, lower diesel and less political uncertainty after the midterms.","Transport Topics","https://www.ttnews.com/articles/class-8-truck-orders-nov-2026"]];
+const parts=[
+ ["Nov 30, 2026","Automann adds Clarios batteries; Dayton Parts adds 162 part numbers","Automann now distributes Clarios batteries to heavy duty dealers and distributors, and Dayton Parts expanded its heavy duty catalog by 162 part numbers.","Trucks, Parts, Service","https://www.truckpartsandservice.com/products/new-product-releases/article/16579231/trucks-parts-service-new-product-release-roundup-for-november-2026"],
+ ["Jul 2026","Road Warrior buys three heavy duty parts and service businesses","Road Warrior Parts & Service acquired LASCO Heavy Duty (Louisville to Lexington, Ky.), Mid-States Tire & Retread (Kansas City area) and Colton Truck Terminal Garage (Southern California).","Modern Distribution Management","https://www.mdm.com/news/top-distributor-sectors/automotive/aftermarket-distributor-road-warrior-adds-3-heavy-duty-parts-service-businesses/"],
+ ["Oct 28, 2025","FleetPride and TruckPro complete their merger","The combined company runs under the FleetPride name with more than 450 locations, over 110 service centers and six distribution centers in the U.S. and Canada. It is owned by American Securities and Platinum Equity and led by CEO Tom Greco, with TruckPro's Chuck Broadus running the TruckPro business.","Platinum Equity","https://www.platinumequity.com/news/fleetpride-and-truckpro-announce-strategic-merger/","Background, 2025"]];
+const prods=[
+ ["Nov 17, 2026","Bosch launches its first North American heavy duty brake rotors","Bosch announced Premium Air Disc Brake Rotors for Class 6 to 8 trucks at AAPEX 2026, covering about 95% of those vehicles. Launch is expected as early as the first quarter of 2027, alongside the heavy duty pads Bosch introduced last year.","Fleet Maintenance","https://www.fleetmaintenance.com/directory/brakes-tires-wheels/news/55419230/robert-bosch-llc-bosch-adds-heavy-duty-air-disc-brake-rotor"],
+ ["Nov 30, 2026","Bendix adds a smart trailer ABS and a new hub and rotor system","Bendix released the iTABS X Standard SC trailer anti-lock braking system and the UniSync hub and rotor system for trailer wheel ends.","Trucks, Parts, Service","https://www.truckpartsandservice.com/products/new-product-releases/article/16579231/trucks-parts-service-new-product-release-roundup-for-november-2026"],
+ ["Nov 30, 2026","Jasper offers a remanufactured Cummins X15","A remanufactured X15 gives fleets and shops a lower-cost option for major engine replacement on one of the most common Class 8 engines.","Trucks, Parts, Service","https://www.truckpartsandservice.com/products/new-product-releases/article/16579231/trucks-parts-service-new-product-release-roundup-for-november-2026"]];
+const rules=[
+ ["Nov 20, 2026","EPA's revised 2027 heavy duty NOx rule goes to final White House review","EPA sent the revision to OMB on Nov 19. It keeps the 2027 limit of 35 mg/hp-hr (down from 200). The July proposal would drop the extended emissions warranty, delay longer useful life requirements to model year 2030, and replace engine derates with warnings. The original rule takes effect Jan 1, and final details are still pending.","Transport Topics","https://www.ttnews.com/articles/epa-2027-nox-final-review"]];
+const render=(id,list)=>{document.getElementById(id).innerHTML=list.map(([d,h,p,src,u,tag])=>`<li><time>${esc(d)}</time><div><h3>${esc(h)}${tag?`<span class="tag old">${esc(tag)}</span>`:''}</h3><p>${esc(p)}</p><span class="src">Source: <a href="${esc(u)}">${esc(src)}</a></span></div></li>`).join('')};
+render('fleetList',fleets);render('partsList',parts);render('prodList',prods);render('ruleList',rules);
+}
+</script>
+<script>
+{const send=()=>{try{parent.postMessage({phdNewsHeight:document.documentElement.scrollHeight},'*')}catch(e){}};
+const hObs=new ResizeObserver(send);hObs.observe(document.body);addEventListener('load',send);}
+</script>
+</body>
+</html>
