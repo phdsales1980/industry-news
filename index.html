@@ -206,7 +206,11 @@ render('fleetList',fleets);render('partsList',parts);render('prodList',prods);re
 </script>
 <script>
 {const send=()=>{try{parent.postMessage({phdNewsHeight:document.documentElement.scrollHeight},'*')}catch(e){}};
-const hObs=new ResizeObserver(send);hObs.observe(document.body);addEventListener('load',send);}
+const hObs=new ResizeObserver(send);hObs.observe(document.body);addEventListener('load',send);
+const inFrame=window.parent!==window;
+document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',ev=>{const t=document.getElementById(a.getAttribute('href').slice(1));if(!t)return;
+ if(inFrame){ev.preventDefault();try{parent.postMessage({phdNewsScrollTo:Math.round(t.getBoundingClientRect().top+window.scrollY)},'*')}catch(e){}}}));
+}
 </script>
 </body>
 </html>
